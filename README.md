@@ -110,6 +110,6 @@ Not just that the math works, but that the knowledge base stays honest:
 
 ## Deployment
 
-Merging to `main` runs tests, builds, and deploys to GitHub Pages
+Merging to the default branch runs tests, builds, and deploys to GitHub Pages
 via `.github/workflows/deploy.yml`. Base path is `/BlueStar/`; routing is
 hash-based so deep links work without server rewrites.
