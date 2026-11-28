@@ -1,4 +1,6 @@
 import type { ScenarioInputs } from './economics';
+import { weeklySchedule, loadedClinicianCost } from './economics';
+import type { LaneContext } from './lanes';
 import { assumptionValue } from '../data/assumptions';
 import { caseloadComposition } from './caseload';
 
@@ -107,3 +109,39 @@ export const RAMP_SCENARIO_DEFAULTS = {
 /** The named launch scenario this feature exists to model. */
 export const FOUNDER_RAMP_SCENARIO_NAME =
   'Founder Ramp: $0 Owner Compensation Until Full-Time';
+
+/**
+ * TEST POINTS for the outpatient lane. AS-032 and AS-033 are deliberately null:
+ * neither rate has been read from a fee schedule. These values exist only so
+ * the lane comparison can run, and every surface that shows them must say so.
+ */
+export const OUTPATIENT_UNIT_RATE_TEST = {
+  label: 'TEST POINT — not read from the fee schedule',
+  min: 16,
+  max: 40,
+  step: 0.5,
+  default: 26,
+} as const;
+
+/** The single EI figure found — a stakeholder draft, possibly out of date (EV-034). */
+export const EI_VISIT_RATE_TEST_POINT = 62.46;
+
+/** Weeks, completion and collection for the lane comparison, from the same register as everything else. */
+export function laneContext(): LaneContext {
+  const scenario = defaultScenario();
+  const week = weeklySchedule(scenario);
+  return {
+    workingWeeksPerYear: week.workingWeeksPerYear,
+    completionRate: 1 - week.effectiveCancellationRate,
+    collectionRate: scenario.collectionRate,
+  };
+}
+
+/** Fully loaded annual cost of one employed PT at each of the three salary test points. */
+export function employedClinicianCostRange(): { low: number; mid: number; high: number } {
+  const scenario = defaultScenario();
+  const [low, mid, high] = SALARY_TEST_POINTS.map(
+    (p) => loadedClinicianCost({ ...scenario, clinicianSalary: p.value })!.total,
+  );
+  return { low, mid, high };
+}

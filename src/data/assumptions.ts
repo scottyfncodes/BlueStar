@@ -538,6 +538,40 @@ export const assumptions: Assumption[] = [
     lastVerified: '2026-09-18',
     revisitDate: '2026-12-01',
   },
+  {
+    id: 'AS-032',
+    name: 'Outpatient lane — Medicaid payment per 15-minute PT unit',
+    value: null,
+    unit: 'USD per unit',
+    kind: 'ASSUMPTION',
+    source: 'Not established — the Health First Colorado fee schedule has not been read',
+    evidenceIds: ['EV-033'],
+    whyThisValue:
+      'Deliberately null. Outpatient therapy is paid per CPT code in 15-minute units, and those rates were cut on April 1 and July 1, 2026. No per-unit dollar figure has been read from the fee schedule, so the lane comparison runs on labelled test points instead of a guess dressed as a fact.',
+    confidence: 'Unknown',
+    financialImpact: 'Critical',
+    operationalImpact: 'High',
+    whatWouldInvalidate: 'Reading the current fee schedule lines for CPT 97110, 97112, 97116 and 97530 (task T-001).',
+    lastVerified: '2026-11-28',
+    revisitDate: '2026-12-15',
+  },
+  {
+    id: 'AS-033',
+    name: 'Early Intervention payment per 60-minute visit',
+    value: null,
+    unit: 'USD per visit',
+    kind: 'ASSUMPTION',
+    source: 'Not established — one stakeholder draft cites $62.46, which may be out of date',
+    evidenceIds: ['EV-034'],
+    whyThisValue:
+      'Deliberately null. The only figure found is $62.46 per one-hour visit in an advocacy draft about speech therapy. It is used as a labelled test point, never as the rate. The real number comes from a local EI service broker.',
+    confidence: 'Unknown',
+    financialImpact: 'Critical',
+    operationalImpact: 'Medium',
+    whatWouldInvalidate: 'The current EI Colorado rate schedule or a broker contract (task T-001).',
+    lastVerified: '2026-11-28',
+    revisitDate: '2026-12-15',
+  },
 ];
 
 export const assumptionsById = new Map(assumptions.map((a) => [a.id, a]));

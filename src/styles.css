@@ -164,3 +164,61 @@ details[open] summary { margin-bottom: 7px; }
 .viz-legend span { display: inline-flex; align-items: center; gap: 5px; }
 .viz-swatch { width: 10px; height: 3px; border-radius: 2px; display: inline-block; }
 .viz-readout { font-size: 11.5px; color: var(--muted); min-height: 16px; margin-top: 4px; }
+
+/* ---------- start here ---------- */
+.verdict {
+  background: linear-gradient(180deg, rgba(255,107,107,0.10), rgba(255,107,107,0.03));
+  border: 1px solid rgba(255,107,107,0.32); border-radius: var(--radius);
+  padding: 16px 16px 14px; margin-bottom: 6px;
+}
+.verdict-tag { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--bad); font-weight: 600; }
+.verdict h2 { margin: 6px 0 8px; font-size: 21px; line-height: 1.25; letter-spacing: -0.3px; text-wrap: balance; }
+.verdict p { margin: 0; font-size: 14px; color: var(--text); max-width: 62ch; }
+
+ol.breakers, ol.gates { list-style: none; margin: 0 0 12px; padding: 0; counter-reset: item; }
+ol.breakers > li, ol.gates > li {
+  counter-increment: item; position: relative; padding: 2px 0 12px 38px; margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+ol.breakers > li:last-child, ol.gates > li:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 2px; }
+ol.breakers > li::before, ol.gates > li::before {
+  content: counter(item); position: absolute; left: 0; top: 1px;
+  width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 12.5px; font-weight: 600;
+  background: rgba(255,107,107,0.14); color: var(--bad); border: 1px solid rgba(255,107,107,0.3);
+}
+ol.gates > li::before { background: var(--accent-dim); color: var(--accent); border-color: rgba(77,163,255,0.35); }
+ol.gates { margin-bottom: 0; }
+.breaker-head, .gate-name { font-size: 14.5px; font-weight: 600; line-height: 1.35; }
+.breaker-plain, .gate-pass { font-size: 13.5px; color: var(--muted); margin-top: 3px; max-width: 68ch; }
+.breaker-fix { font-size: 12.5px; margin-top: 6px; }
+.breaker-fix span { color: var(--good); font-weight: 600; margin-right: 4px; }
+
+.lane-bar { margin-bottom: 14px; }
+.lane-bar-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 13.5px; font-weight: 500; }
+.lane-bar-value { font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lane-track { height: 12px; background: var(--surface-2); border-radius: 6px; overflow: hidden; margin: 6px 0 5px; }
+.lane-fill { height: 100%; border-radius: 6px; transition: width 0.2s ease; }
+.lane-fill.open { background: var(--accent); }
+.lane-fill.closed {
+  background: repeating-linear-gradient(135deg, #5b6b85 0 6px, #46546c 6px 12px);
+}
+.lane-bar-note { font-size: 12px; color: var(--muted); }
+
+dl.roles { margin: 0; display: grid; gap: 12px; }
+dl.roles dt { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--accent); font-weight: 600; }
+dl.roles dd { margin: 2px 0 0; font-size: 13.5px; max-width: 68ch; }
+
+.progress-line { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; font-weight: 600; }
+.progress-line .muted { font-weight: 400; font-size: 11.5px; }
+ul.checklist { list-style: none; margin: 0 0 12px; padding: 0; }
+ul.checklist li { border-bottom: 1px solid var(--border); }
+ul.checklist li:last-child { border-bottom: none; }
+ul.checklist label { display: flex; gap: 12px; align-items: flex-start; padding: 11px 0; cursor: pointer; }
+ul.checklist input { width: 20px; height: 20px; margin: 1px 0 0; flex: 0 0 auto; accent-color: var(--good); cursor: pointer; }
+.check-body { display: block; min-width: 0; }
+.check-do { display: block; font-size: 14px; line-height: 1.4; }
+ul.checklist li.done .check-do { color: var(--muted); text-decoration: line-through; }
+ul.checklist .pills { margin: 5px 0 0; }
+
+@media (prefers-reduced-motion: reduce) { .lane-fill { transition: none; } }

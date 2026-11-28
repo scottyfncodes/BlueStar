@@ -69,6 +69,13 @@ export function FounderRamp() {
         transition criteria you select.
       </p>
 
+      <Callout tone="bad" title="These figures use the home health agency rate">
+        Every visit here is paid one flat rate, which a new company cannot bill until at least May 12,
+        2027. In the outpatient lane the same work collects about half. See <a href="#start">Start here</a> for
+        the lane-by-lane comparison before relying on anything below.
+      </Callout>
+
+
       <Callout tone="warn" title="Visit frequency is now observed; acquisition still is not">
         Visit frequency and caseload composition now come from Ellen's actual schedule (AS-020,
         AS-021, AS-027, AS-031). What remains unknown is how fast patients arrive (AS-022), the

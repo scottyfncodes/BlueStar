@@ -7,8 +7,9 @@ export const phases: Phase[] = [
     objective:
       'Resolve the regulatory lane question and establish real numbers for the three variables that decide whether this business works at all: reimbursement, clinician cost, and visits per day.',
     exitCriteria: [
-      'D-001 decided with legal backing',
-      'Actual FY2026-27 fee schedule read and confirmed',
+      'D-005 (ownership) and D-001 (lane) decided with legal backing',
+      'Gate 1 passed: one clinician-year in a lane Blue Star can legally enter clears Ellen\'s current pay',
+      'Home health, outpatient and Early Intervention rates read and confirmed',
       'Real clinician compensation data from primary sources',
       'Ellen has supplied realistic caseload and cancellation figures',
     ],
@@ -84,30 +85,44 @@ export const tasks: RoadmapTask[] = [
   {
     id: 'T-001',
     phase: 0,
-    title: 'Read the FY2026-27 home health fee schedule PDF directly',
+    title: 'Get the three real rates',
     detail:
-      'Open the actual HCPF PDF and confirm the pediatric PT, OT and ST per-visit rates. Every financial conclusion in this system rests on $143.02, which was obtained via a search summary rather than the document itself.',
+      'Read the fee schedules yourself and write down three numbers: the home health per-visit rate ($143.02 is unconfirmed), the outpatient rate per 15-minute unit for CPT 97110, 97112, 97116 and 97530, and the Early Intervention rate from a local EI broker. These replace every test point in the lane comparison.',
     dependsOn: [],
     owner: 'Scott',
     status: 'Not started',
-    estimatedDurationDays: 1,
+    estimatedDurationDays: 3,
     costRefIds: [],
-    evidenceIds: ['EV-007', 'EV-006'],
+    evidenceIds: ['EV-007', 'EV-033', 'EV-034'],
     blockedBy: null,
   },
   {
     id: 'T-002',
     phase: 0,
-    title: 'Get legal answer on the regulatory lane question (D-001)',
+    title: 'One attorney meeting, three questions',
     detail:
-      'Engage a Colorado healthcare attorney on one precise question: can an entity employ licensed therapists to deliver pediatric therapy in patients\' homes, billing the outpatient PT/OT benefit, without a CDPHE home care agency license? This single answer unlocks or forecloses the cheapest path to launch.',
+      'Engage a Colorado healthcare attorney and ask exactly three things. (1) Who may own the practice — can Scott hold any equity (D-005)? (2) Can a PT practice treat children at home under the outpatient benefit without a home care agency licence (D-001)? (3) What does Ellen\'s employment agreement allow — patients, side work, notice? Bring the agreement.',
     dependsOn: [],
     owner: 'Attorney',
     status: 'Not started',
     estimatedDurationDays: 21,
     costRefIds: ['C-020'],
-    evidenceIds: ['EV-003', 'EV-008'],
+    evidenceIds: ['EV-035', 'EV-003', 'EV-008', 'EV-036'],
     blockedBy: 'Requires engaging and paying a healthcare attorney',
+  },
+  {
+    id: 'T-008',
+    phase: 0,
+    title: 'Ask Ellen how her employer bills her visits',
+    detail:
+      'Two questions for Ellen: is her employer a certified home health agency billing a flat rate per visit, and how are her Early Intervention visits paid? The answer tells you whether her current productivity describes a lane Blue Star can enter.',
+    dependsOn: [],
+    owner: 'Ellen',
+    status: 'Not started',
+    estimatedDurationDays: 2,
+    costRefIds: [],
+    evidenceIds: ['EV-031', 'EV-034'],
+    blockedBy: null,
   },
   {
     id: 'T-003',
@@ -168,14 +183,15 @@ export const tasks: RoadmapTask[] = [
   {
     id: 'T-007',
     phase: 0,
-    title: 'Decide D-001 — the regulatory lane',
-    detail: 'With legal and regulator input in hand, choose the lane and record the reasoning in the decision log.',
-    dependsOn: ['T-002', 'T-003', 'T-001'],
+    title: 'GATE 1 — rebuild the numbers by lane, then go or no-go',
+    detail:
+      'With real rates and the attorney\'s answers in hand, re-run the lane comparison and decide D-001 and D-005. The pass test is simple: does one clinician-year in the lane you can legally enter clear Ellen\'s current pay after expenses? If not, stop or redesign before spending anything on formation.',
+    dependsOn: ['T-001', 'T-002', 'T-003', 'T-008'],
     owner: 'Scott',
     status: 'Not started',
     estimatedDurationDays: 1,
     costRefIds: [],
-    evidenceIds: [],
+    evidenceIds: ['EV-032', 'EV-033'],
     blockedBy: null,
   },
 
@@ -345,6 +361,20 @@ export const tasks: RoadmapTask[] = [
     evidenceIds: ['EV-012', 'EV-011'],
     blockedBy: null,
   },
+  {
+    id: 'T-033',
+    phase: 3,
+    title: 'Contract for Early Intervention and credential with commercial plans',
+    detail:
+      'Sign on with the local Early Intervention broker and start credentialing with two or three commercial insurers. Commercial credentialing commonly takes months, so begin as soon as the entity and insurance exist. A payer mix beyond Medicaid is the main protection against another rate cut.',
+    dependsOn: ['T-011', 'T-022'],
+    owner: 'Scott',
+    status: 'Not started',
+    estimatedDurationDays: 120,
+    costRefIds: [],
+    evidenceIds: ['EV-034', 'EV-033'],
+    blockedBy: null,
+  },
 
   // ---- PHASE 4 ----
   {
@@ -416,6 +446,50 @@ export const tasks: RoadmapTask[] = [
     estimatedDurationDays: 3,
     costRefIds: [],
     evidenceIds: [],
+    blockedBy: null,
+  },
+  {
+    id: 'T-052',
+    phase: 5,
+    title: 'GATE 2 — Ellen goes full-time only when two things are true',
+    detail:
+      'Ellen leaves her job only when (1) Blue Star\'s active patient count supports her income at measured, not modelled, revenue per visit, and (2) the household holds six months of living expenses. Until both are true, the practice stays part-time if her employment agreement allows it.',
+    dependsOn: ['T-051'],
+    owner: 'Ellen',
+    status: 'Not started',
+    estimatedDurationDays: null,
+    costRefIds: [],
+    evidenceIds: ['EV-036'],
+    blockedBy: 'Depends on measured referral flow — nobody has measured it yet',
+  },
+
+  // ---- PHASE 7 ----
+  {
+    id: 'T-070',
+    phase: 7,
+    title: 'GATE 3 — hire a second clinician only on measured margin',
+    detail:
+      'Hire only when Blue Star\'s own books show that a clinician\'s collected revenue exceeds their fully loaded cost, and there is a waiting list to fill their schedule. At the test-point rates the outpatient lane may not clear this bar on Medicaid alone.',
+    dependsOn: ['T-052'],
+    owner: 'Scott',
+    status: 'Not started',
+    estimatedDurationDays: null,
+    costRefIds: [],
+    evidenceIds: ['EV-033'],
+    blockedBy: null,
+  },
+  {
+    id: 'T-071',
+    phase: 7,
+    title: 'Revisit the agency lane',
+    detail:
+      'Check whether the Medicare home health enrolment freeze has lifted (first possible date: May 12, 2027). If it has, the per-visit lane and non-PT ownership both reopen as options. Buying an existing certified agency is the other route, and needs its own legal review.',
+    dependsOn: ['T-052'],
+    owner: 'Scott',
+    status: 'Not started',
+    estimatedDurationDays: 1,
+    costRefIds: [],
+    evidenceIds: ['EV-032', 'EV-031'],
     blockedBy: null,
   },
 ];

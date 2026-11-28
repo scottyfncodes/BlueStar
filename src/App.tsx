@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { StartHere } from './views/StartHere';
 import { Dashboard } from './views/Dashboard';
 import { Decisions } from './views/Decisions';
 import { Roadmap } from './views/Roadmap';
@@ -14,6 +15,7 @@ import { Market } from './views/Market';
 import { Unknowns } from './views/Unknowns';
 
 const VIEWS = [
+  { id: 'start', label: 'Start here' },
   { id: 'dashboard', label: 'Where we are' },
   { id: 'decisions', label: 'Decisions' },
   { id: 'roadmap', label: 'Roadmap' },
@@ -34,7 +36,7 @@ type ViewId = (typeof VIEWS)[number]['id'];
 
 function currentHash(): ViewId {
   const h = window.location.hash.replace('#', '');
-  return (VIEWS.some((v) => v.id === h) ? h : 'dashboard') as ViewId;
+  return (VIEWS.some((v) => v.id === h) ? h : 'start') as ViewId;
 }
 
 export default function App() {
@@ -58,11 +60,12 @@ export default function App() {
       <header className="hdr">
         <h1><span className="star">★</span> Blue Star Navigator</h1>
         <div className="sub">
-          Blue Star In-Home Pediatrics · Colorado · Phase 0: Learn + Validate · Built 2026-09-17
+          Blue Star In-Home Pediatrics · Colorado · Phase 0: Learn + Validate · Reviewed 2026-11-28
         </div>
       </header>
 
       <main>
+        {view === 'start' && <StartHere go={go} />}
         {view === 'dashboard' && <Dashboard go={go} />}
         {view === 'decisions' && <Decisions />}
         {view === 'roadmap' && <Roadmap />}

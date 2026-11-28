@@ -40,6 +40,56 @@ export const competitors: Competitor[] = [
 
 export const unknownUnknowns: UnknownUnknown[] = [
   {
+    id: 'UU-007',
+    surprise: 'The $143-per-visit lane is closed to new companies until at least May 2027.',
+    whyItMatters:
+      'Billing the home health rate needs Medicare certification, and CMS has frozen all new Medicare home health enrolment nationwide — first on May 13, 2026, then extended through May 12, 2027. Every revenue figure in this system was built on a rate Blue Star cannot bill today. The freeze can be extended again.',
+    costImpact: 'Removes the highest-paying lane from the launch plan entirely.',
+    timelineImpact: 'At least six months, with no guaranteed end date.',
+    dependency: 'D-001', owner: 'Attorney',
+    evidenceIds: ['EV-031', 'EV-032'], status: 'Open',
+  },
+  {
+    id: 'UU-008',
+    surprise: 'The lane that IS open pays by the 15-minute unit — roughly half as much for the same week of work.',
+    whyItMatters:
+      'In the outpatient lane a 30-minute visit bills two units instead of one flat $143.02, and unit rates were cut twice in 2026. On Ellen\'s own schedule, at the test-point rates, a clinician-year collects somewhere near half of what the model assumed — which may be less than an employed PT costs. That decides whether Blue Star can ever profitably hire.',
+    costImpact: 'Roughly halves modelled revenue per clinician until the real unit rate is read.',
+    timelineImpact: 'None — but it changes what kind of business is being built.',
+    dependency: 'AS-032', owner: 'Scott',
+    evidenceIds: ['EV-033', 'EV-009'], status: 'Open',
+  },
+  {
+    id: 'UU-009',
+    surprise: 'Scott may not legally be allowed to own any of it.',
+    whyItMatters:
+      'Colorado\'s physical therapy statute appears to require that every owner of a PT practice entity be a licensed PT. The plan has always described this as Scott\'s company with Ellen as clinical anchor. On paper it may need to be the reverse: Ellen\'s practice, with Scott operating it.',
+    costImpact: 'Legal fees now; expensive restructuring if discovered after formation.',
+    timelineImpact: 'Must be answered before the entity is formed.',
+    dependency: 'D-005', owner: 'Attorney',
+    evidenceIds: ['EV-035'], status: 'Open',
+  },
+  {
+    id: 'UU-010',
+    surprise: 'Ellen\'s caseload does not come with her.',
+    whyItMatters:
+      'Her 25 patients are her employer\'s patients. Colorado\'s 2025 law freeing clinicians from patient non-solicitation clauses names physicians, PAs, nurses, midwives and dentists — not physical therapists. Blue Star should plan to start at zero patients and win every one through new referral relationships.',
+    costImpact: 'Lengthens the period with little or no revenue.',
+    timelineImpact: 'The ramp starts from zero, at a referral rate nobody has measured.',
+    dependency: 'AS-022', owner: 'Attorney',
+    evidenceIds: ['EV-036'], status: 'Open',
+  },
+  {
+    id: 'UU-011',
+    surprise: 'Early Intervention visits are not paid the home health rate.',
+    whyItMatters:
+      'A third of Ellen\'s visits are 60-minute EI visits. Outside a home health agency these are paid as outpatient units or at an EI rate — one stakeholder document cites about $62 for the hour. The model was paying each of them $143.02.',
+    costImpact: 'Lowers revenue on the longest visits in the schedule.',
+    timelineImpact: 'None directly.',
+    dependency: 'AS-033', owner: 'Scott',
+    evidenceIds: ['EV-034'], status: 'Open',
+  },
+  {
     id: 'UU-001',
     surprise: 'Therapy in the home may not legally require a home health agency licence at all.',
     whyItMatters:
@@ -140,10 +190,11 @@ export const openQuestions: OpenQuestion[] = [
   },
   {
     id: 'Q-005',
-    question: 'Does Colorado\'s corporate practice doctrine or any professional-entity rule restrict who may own a therapy business?',
-    whyItMatters: 'Could constrain ownership structure, which is awkward and expensive to restructure after formation.',
+    question: 'May Scott, who is not a licensed physical therapist, own any part of a Colorado PT practice — directly, or through a management company?',
+    whyItMatters:
+      'C.R.S. 12-285-131 appears to require that all owners of a PT practice entity be licensed PTs. If so, the entity must be formed as Ellen\'s, and Scott\'s role and equity need a different structure. Getting this wrong at formation is expensive to unwind.',
     askWho: 'Colorado healthcare attorney',
-    estimatedCostRange: 'UNKNOWN', category: '06-Legal', priority: 'High', blocksTaskIds: ['T-010'],
+    estimatedCostRange: 'UNKNOWN — part of the first attorney meeting', category: '06-Legal', priority: 'Critical', blocksTaskIds: ['T-010'],
   },
   {
     id: 'Q-006',
@@ -174,6 +225,33 @@ export const openQuestions: OpenQuestion[] = [
     whyItMatters: 'Sizes the addressable market. Total state enrollment is not the same thing and should not be used as a proxy.',
     askWho: 'HCPF county-level enrollment dashboards', estimatedCostRange: 'Free',
     category: '12-Market', priority: 'Medium', blocksTaskIds: [],
+  },
+  {
+    id: 'Q-010',
+    question: 'How does Ellen\'s current employer actually bill her visits — as a home health agency per visit, or as outpatient units? And how are her Early Intervention visits paid?',
+    whyItMatters:
+      'Her schedule of 30-minute visits twice a week only makes financial sense at a flat per-visit rate. If her employer is a certified home health agency, her productivity numbers describe a lane Blue Star cannot enter yet, and the outpatient version of the same week pays very differently.',
+    askWho: 'Ellen; her employer\'s billing staff',
+    estimatedCostRange: 'Free',
+    category: '02-Payers', priority: 'Critical', blocksTaskIds: ['T-007'],
+  },
+  {
+    id: 'Q-011',
+    question: 'What does Ellen\'s employment agreement say about soliciting patients, working for herself on the side, and notice?',
+    whyItMatters:
+      'It decides whether she can start part-time while still employed, and whether any current family may follow her. Colorado\'s 2025 protection for departing clinicians does not obviously cover PTs.',
+    askWho: 'Colorado healthcare or employment attorney, reading the actual agreement',
+    estimatedCostRange: 'UNKNOWN — part of the first attorney meeting',
+    category: '08-HR', priority: 'Critical', blocksTaskIds: ['T-007'],
+  },
+  {
+    id: 'Q-012',
+    question: 'Is Electronic Visit Verification required for outpatient therapy delivered in the home?',
+    whyItMatters:
+      'EVV is added automatically for home health providers, and a claim without a matching EVV record is denied. Whether it applies to outpatient PT in the home decides whether Blue Star needs an EVV-capable system on day one.',
+    askWho: 'HCPF EVV team (hcpf_evv@state.co.us); the EVV Program Manual',
+    estimatedCostRange: 'Free to ask',
+    category: '09-Technology', priority: 'High', blocksTaskIds: ['T-040'],
   },
 ];
 
