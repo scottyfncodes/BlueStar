@@ -55,6 +55,12 @@ export function Simulator() {
         where they came from, so you always know which numbers are researched and which are guesses.
       </p>
 
+      <Callout tone="bad" title="These figures use the home health agency rate">
+        Every visit here is paid one flat rate, which a new company cannot bill until at least May 12,
+        2027. In the outpatient lane the same work collects about half. See <a href="#start">Start here</a> for
+        the lane-by-lane comparison before relying on anything below.
+      </Callout>
+
       <Callout tone="warn" title="Salary is a test point, not a finding">
         AS-003 holds no value because sources disagree by more than $56,000. The slider below starts at
         one of three conflicting published figures purely so the model can run. Resolving this is task T-004.

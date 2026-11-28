@@ -9,11 +9,12 @@ export function Roadmap() {
         tasks it depends on — the tests enforce that the graph is acyclic and never points forward.
       </p>
 
-      <Callout tone="warn" title="Sequence matters more than the list">
-        The dependency chain in the agency lane runs entity → licensure → certification → enrollment →
-        authorization → care → billing, and two separate state agencies must each be satisfied. Nothing
-        downstream can be pulled forward to save time. If D-001 resolves toward the outpatient lane,
-        the licensure step may drop out entirely — which is why it is the first thing to answer.
+      <Callout tone="warn" title="Three gates hold the sequence together">
+        Gate 1 (T-007): real rates and legal answers in hand before any money is spent on formation.
+        Gate 2 (T-052): Ellen leaves her job only on measured patients and six months of runway.
+        Gate 3 (T-070): hire only when your own books show a clinician earns more than they cost. The
+        agency lane, with its licence and certification steps, is closed to new companies until at
+        least May 12, 2027 and is revisited in T-071.
       </Callout>
 
       {phases.map((p) => {

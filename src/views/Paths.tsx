@@ -15,6 +15,12 @@ export function Paths() {
         by counsel.
       </Callout>
 
+      <Callout tone="bad" title="Two facts now sit on top of every path">
+        The agency lane behind paths A to D is closed to new companies until at least May 12, 2027, so
+        only the outpatient lane of Path E can start now. And hiring in that lane may not pay: at the
+        test-point rates an employed clinician can cost more than they collect. See <a href="#start">Start here</a>.
+      </Callout>
+
       <Card title="Side by side">
         <Table head={
           <tr>

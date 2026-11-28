@@ -11,6 +11,88 @@ import type { Decision } from '../types';
  */
 export const decisions: Decision[] = [
   {
+    id: 'D-005',
+    title: 'Who owns Blue Star?',
+    status: 'Open',
+    question:
+      'Colorado appears to require that the owners of a physical therapy practice be licensed physical therapists. Scott is not one. So who holds the ownership, and what is Scott\'s formal role?',
+    stakes:
+      'This comes before every other decision because it determines what entity can legally be formed at all. Form the wrong structure and the company may be practising unlawfully from day one; fix it later and you pay to unwind ownership, re-paper contracts and possibly re-enrol with payers. It also decides, plainly, whose business this is on paper.',
+    options: [
+      {
+        id: 'D-005-A',
+        name: 'Ellen owns the practice; Scott runs operations',
+        whatItIs:
+          'Ellen is the sole owner of a professional PT entity. Scott works in the business — billing, authorizations, scheduling, credentialing, referral development — as an employee or unpaid spouse.',
+        requires: [
+          'Ellen willing to be the legal owner and carry the professional responsibility',
+          'A professional entity formed to the statute\'s requirements (EV-035)',
+          'Professional liability insurance at the statutory minimum',
+        ],
+        creates: [
+          'The simplest structure that is clearly inside the rule as summarised',
+          'Fastest, cheapest formation',
+          'Clean enrolment with Medicaid and commercial payers',
+        ],
+        risks: [
+          'Scott holds no equity on paper — a real consideration for estate, divorce and exit planning',
+          'Total dependency on Ellen as both clinician and owner',
+        ],
+        tradeoffs: ['Legally cleanest and cheapest; concentrates everything in one person'],
+        reversibility: 'Moderate',
+      },
+      {
+        id: 'D-005-B',
+        name: 'Ellen-owned practice plus a Scott-owned management company',
+        whatItIs:
+          'Ellen owns the clinical practice. A separate company owned by Scott provides its non-clinical services — billing, admin, systems — under a management agreement for a fee.',
+        requires: [
+          'Counsel confirming this structure is permitted for PT in Colorado',
+          'A management agreement at fair market value with no control over clinical matters',
+          'Two entities, two sets of books',
+        ],
+        creates: [
+          'Real, separable equity for Scott in the operating know-how and systems',
+          'A structure that can later serve other practices',
+        ],
+        risks: [
+          'Looks like fee-splitting or disguised ownership if drawn badly',
+          'Legal and accounting cost that a one-clinician practice may not justify yet',
+        ],
+        tradeoffs: ['Gives Scott ownership of something; costs more and needs careful drafting'],
+        reversibility: 'Moderate',
+      },
+      {
+        id: 'D-005-C',
+        name: 'Joint ownership — only if counsel confirms an exception',
+        whatItIs:
+          'Scott and Ellen co-own one entity, relying on the statutory exception or on the certified-home-health-agency exemption.',
+        requires: [
+          'A written legal opinion that a non-PT may hold ownership here',
+          'OR the agency lane, which is closed to new companies until at least May 12, 2027 (EV-032)',
+        ],
+        creates: ['The ownership most couples assume they will have', 'One entity, one set of books'],
+        risks: [
+          'May simply be unavailable for an outpatient practice',
+          'If relied on wrongly, the practice structure itself is unlawful',
+        ],
+        tradeoffs: ['Most intuitive; least certain to be legal'],
+        reversibility: 'Difficult',
+      },
+    ],
+    evidenceIds: ['EV-035', 'EV-032'],
+    chosenOptionId: null,
+    decidedOn: null,
+    rationale: null,
+    whatWouldChangeThis: [
+      'The attorney\'s reading of C.R.S. 12-285-131, including the (1)(d)(II) exception',
+      'Whether a management-company arrangement is acceptable for PT in Colorado',
+      'The agency lane reopening, which changes who may own the company',
+    ],
+    revisitTrigger: 'At the first attorney meeting (T-002). Do not form any entity before then.',
+    dueByPhase: 0,
+  },
+  {
     id: 'D-001',
     title: 'Which regulatory lane does Blue Star operate in?',
     status: 'Open',
@@ -29,6 +111,8 @@ export const decisions: Decision[] = [
           'Administrator meeting state qualifications',
           'Full policy and procedure manual, personnel files, clinical records system',
           '$500,000 / $3,000,000 liability insurance minimum (EV-002)',
+          'Medicare certification as well as the state licence (EV-031)',
+          'New Medicare home health enrolment to be open — it is frozen nationwide until at least May 12, 2027 (EV-032)',
           'Substantially longer pre-revenue period',
         ],
         creates: [
@@ -38,6 +122,7 @@ export const decisions: Decision[] = [
           'A structure that scales to nursing and multi-discipline services later',
         ],
         risks: [
+          'CLOSED TO NEW COMPANIES RIGHT NOW. The Medicare enrolment freeze (EV-032) can be extended again, so the reopening date is not knowable',
           'Long licensure timeline before any revenue — the dominant capital risk',
           'Survey and compliance exposure from day one',
           'Flat per-visit rate means a 45-minute visit and a 2.5-hour visit pay the same',
@@ -69,6 +154,8 @@ export const decisions: Decision[] = [
         risks: [
           'REGULATORY RISK IS THE WHOLE STORY. If Colorado deems this "managing and offering skilled home health services", operating without a license is a serious violation.',
           'Five-unit daily cap limits revenue per visit (EV-009)',
+          'Pays by the 15-minute unit, at rates cut twice in 2026 — a 30-minute visit earns far less than the $143 agency visit (EV-033)',
+          'Non-PT ownership appears to be prohibited in this lane (EV-035, D-005)',
           'May carry less weight with institutional referral sources',
           'Could require restructuring later, at a worse time',
         ],
@@ -105,11 +192,12 @@ export const decisions: Decision[] = [
         reversibility: 'Moderate',
       },
     ],
-    evidenceIds: ['EV-001', 'EV-003', 'EV-006', 'EV-007', 'EV-008', 'EV-009', 'EV-014'],
+    evidenceIds: ['EV-001', 'EV-003', 'EV-006', 'EV-007', 'EV-008', 'EV-009', 'EV-014', 'EV-031', 'EV-032', 'EV-033'],
     chosenOptionId: null,
     decidedOn: null,
     rationale: null,
     whatWouldChangeThis: [
+      'The Medicare home health enrolment freeze lifting or being extended past May 12, 2027 (EV-032)',
       'A definitive answer from a Colorado healthcare attorney on whether the outpatient lane requires a home care agency license',
       'A written answer from CDPHE Health Facilities to the same question',
       'The true licensure timeline — if Class A takes 3 months, Option A gets far more attractive; at 9 months, far less',

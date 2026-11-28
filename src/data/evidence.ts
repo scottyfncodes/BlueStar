@@ -743,6 +743,147 @@ export const evidence: Evidence[] = [
     notes:
       'UNRESOLVED ARITHMETIC. The itemised cohorts sum to 25 patients and 33 weekly visits, against the separately stated 23 patients and 32 visits. The model uses the cohort figures because they are itemised and internally consistent, and surfaces both gaps. The difference is small but it has not been reconciled, and either figure could be the correct one. SCOPE: this is an assigned caseload at another company — strong evidence about how Ellen currently works, and weak evidence about what Blue Star will look like.',
   },
+  // -------------------------------------------------------------------------
+  // 11 — REALITY CHECK (2026-11-28) — facts that change the plan's base case
+  // -------------------------------------------------------------------------
+  {
+    id: 'EV-031',
+    category: '02-Payers',
+    topic: 'Medicaid home health requires Medicare certification, not just a Class A licence',
+    claim:
+      'To bill the Health First Colorado home health benefit, an agency must hold a current Class A Home Care Agency licence AND obtain Medicare certification or deemed status, then enrol with Health First Colorado. State Medicaid rules define a home health agency as one licensed as Class A and certified to provide skilled care to Medicare and Medicaid clients.',
+    source: 'Colorado Department of Health Care Policy & Financing (HCPF)',
+    url: 'https://hcpf.colorado.gov/sites/hcpf/files/Home_Health_010526.pdf',
+    document: 'Home Health provider training (January 2026); 10 CCR 2505-10 8.520',
+    publicationDate: '2026-01-05',
+    effectiveDate: null,
+    accessedDate: '2026-11-28',
+    section: '8.520',
+    appliesTo: ['D-001', 'Agency lane', 'Licensure timeline', 'Revenue model'],
+    interpretation:
+      'The agency lane has a second gate this system had not recorded. A Class A licence alone does not unlock the $143.02 per-visit rate — Medicare certification does, and that is a federal enrolment, not a state one. Every agency-lane number in the model sits behind it.',
+    confidence: 'Reasonable estimate',
+    retrieval: 'search-summary',
+    requiresProfessionalVerification: true,
+    recheckDate: '2027-01-15',
+    notes:
+      'Sources were a mix of a January 2026 HCPF deck, a draft rule and an older training deck. Confirm against the current text of 10 CCR 2505-10 8.520. Also unconfirmed and worth asking: whether a Medicare-certified agency must offer skilled nursing in addition to therapy, which would rule out a PT-only agency.',
+  },
+  {
+    id: 'EV-032',
+    category: '01-Regulatory',
+    topic: 'Nationwide freeze on new Medicare home health agency enrolment',
+    claim:
+      'CMS imposed a six-month nationwide moratorium on new Medicare enrolment of home health agencies effective May 13, 2026, and extended it by a further six months through May 12, 2027. A new agency needing its own initial enrolment remains blocked; existing enrolled agencies may add branches. Ownership changes that trigger a new enrolment are also restricted. The moratorium can be extended again in six-month increments.',
+    source: 'Centers for Medicare & Medicaid Services — Federal Register notices',
+    url: 'https://www.federalregister.gov/documents/2026/05/15/2026-09717/medicare-medicaid-and-childrens-health-insurance-programs-announcement-of-nationwide-temporary',
+    document: 'Federal Register 2026-09717 (May 15, 2026) and extension notice (Nov 16, 2026)',
+    publicationDate: '2026-11-16',
+    effectiveDate: '2026-05-13',
+    accessedDate: '2026-11-28',
+    section: null,
+    appliesTo: ['D-001', 'Agency lane', 'Capital', 'Timeline', 'All agency-lane revenue'],
+    interpretation:
+      'Combined with EV-031, this closes the agency lane to a brand-new company until at least May 12, 2027, and possibly longer. The $143.02 rate that anchors the financial model cannot be billed by Blue Star today. The only routes into that lane are waiting, or buying an existing certified agency — and that purchase route is itself restricted.',
+    confidence: 'Strong evidence',
+    retrieval: 'search-summary',
+    requiresProfessionalVerification: true,
+    recheckDate: '2027-04-15',
+    notes:
+      'Multiple law-firm and trade-press summaries agree on the dates; the Federal Register text itself was not opened. The notice says Medicaid enrolment is not directly frozen, so counsel should confirm whether Colorado would enrol a home health agency in Medicaid without the Medicare certification EV-031 describes. Recheck one month before the May 2027 expiry.',
+  },
+  {
+    id: 'EV-033',
+    category: '02-Payers',
+    topic: 'Outpatient PT rates were cut in 2026',
+    claim:
+      'Health First Colorado outpatient physical therapy reimbursement was reduced effective April 1, 2026 as part of a move to cap rates at 85% of the Medicare rate, and a separate 2% across-the-board provider rate reduction was scheduled for July 1, 2026. Outpatient therapy is paid per CPT code, in 15-minute units, from the Health First Colorado fee schedule.',
+    source: 'APTA Colorado; HCPF outpatient PT/OT benefit page',
+    url: 'https://coloradophysicaltherapists.org/2026/04/07/urgent-medicaid-update',
+    document: 'APTA Colorado member letter (Apr 7, 2026) and letter to the Joint Budget Committee (May 8, 2026)',
+    publicationDate: '2026-04-07',
+    effectiveDate: '2026-04-01',
+    accessedDate: '2026-11-28',
+    section: null,
+    appliesTo: ['D-001', 'Outpatient lane', 'AS-032', 'Revenue model'],
+    interpretation:
+      'The outpatient lane — the only lane open to a new company right now — pays by the 15-minute unit, and those units were just cut twice. A 30-minute visit bills two units, not one flat $143.02. The per-unit dollar figure has NOT been read from the fee schedule, so AS-032 stays null and the lane comparison runs on labelled test points.',
+    confidence: 'Reasonable estimate',
+    retrieval: 'search-summary',
+    requiresProfessionalVerification: false,
+    recheckDate: '2026-12-15',
+    notes:
+      'The cut is reported by a trade association, not confirmed from an HCPF bulletin. Reading the current fee schedule for CPT 97110, 97112, 97116 and 97530 is task T-001 and replaces every test point in the lane comparison.',
+  },
+  {
+    id: 'EV-034',
+    category: '02-Payers',
+    topic: 'Early Intervention visits are paid on their own terms',
+    claim:
+      'For a child with an Individualized Family Service Plan, Health First Colorado must be billed first for PT/OT; Early Intervention funding covers only what Medicaid does not. A stakeholder draft hosted by HCPF states that virtually all early intervention visits are one hour and reimbursable at $62.46 per hour/visit.',
+    source: 'HCPF outpatient PT/OT benefit page; HCPF-hosted stakeholder draft on EI rates',
+    url: 'https://hcpf.colorado.gov/outpatient-ptot-benefits',
+    document: 'Outpatient PT/OT Benefits; "Argument for an Increase in Speech Rates for EI Providers" (draft)',
+    publicationDate: null,
+    effectiveDate: null,
+    accessedDate: '2026-11-28',
+    section: null,
+    appliesTo: ['AS-033', 'Revenue model', 'Q-009', 'Caseload mix'],
+    interpretation:
+      'A third of Ellen\'s visits are 60-minute EI visits, and the model was paying each of them $143.02. Outside a home health agency they are paid either as outpatient units (Medicaid children) or at an EI rate (everyone else). The $62.46 figure is an advocacy document about speech therapy and may be out of date, so it is used only as a labelled test point.',
+    confidence: 'Unverified',
+    retrieval: 'search-summary',
+    requiresProfessionalVerification: false,
+    recheckDate: '2026-12-15',
+    notes:
+      'The current EI Colorado rate schedule and broker contract terms were not found. One phone call to a local EI service broker answers this. A December 2025 legislative document also listed ending mileage reimbursement for subcontracted EI providers as a cost-containment proposal.',
+  },
+  {
+    id: 'EV-035',
+    category: '06-Legal',
+    topic: 'Who may own a physical therapy practice in Colorado',
+    claim:
+      'C.R.S. 12-285-131 governs professional service corporations, limited liability companies and registered limited liability partnerships formed to practise physical therapy. It requires that all shareholders be persons licensed by the board to practise physical therapy who own their shares in their own right, subject to an exception in subsection (1)(d)(II). It states that the corporate practice of physical therapy does not include physical therapists employed by certain entities, including a certified home health agency.',
+    source: 'Colorado Revised Statutes',
+    url: 'https://colorado.public.law/statutes/crs_12-285-131',
+    document: 'C.R.S. 12-285-131',
+    publicationDate: null,
+    effectiveDate: null,
+    accessedDate: '2026-11-28',
+    section: '(1)(d)',
+    appliesTo: ['D-005', 'Entity formation', 'Q-005', 'T-010'],
+    interpretation:
+      'Scott, who is not a licensed PT, may not be able to own any part of an outpatient PT practice. The exemption that would let a non-PT own the company is the certified home health agency — the lane that EV-032 has frozen. The realistic default is that Ellen owns the practice and Scott runs its operations. This must be answered before an entity is formed, because unwinding ownership afterwards is expensive.',
+    confidence: 'Reasonable estimate',
+    retrieval: 'search-summary',
+    requiresProfessionalVerification: true,
+    recheckDate: '2026-12-15',
+    notes:
+      'The text of the (1)(d)(II) exception was not read, and the copy summarised was the 2020 code. Whether a management-company structure owned by Scott is permissible is a question for counsel, not this system.',
+  },
+  {
+    id: 'EV-036',
+    category: '08-HR',
+    topic: 'Colorado limits on restrictive covenants — who is covered',
+    claim:
+      'Colorado SB25-083, effective August 6, 2025, voids non-compete and patient non-solicitation covenants for certain health care providers and protects their right to tell patients where they are going. The covered group described is physicians, physician assistants, advanced practice nurses, certified midwives and dentists. Physical therapists were not named in any source found.',
+    source: 'Colorado General Assembly; employment-law firm summaries',
+    url: 'https://leg.colorado.gov/bills/sb25-083',
+    document: 'SB25-083 — Limitations on Restrictive Employment Agreements',
+    publicationDate: '2025-08-06',
+    effectiveDate: '2025-08-06',
+    accessedDate: '2026-11-28',
+    section: null,
+    appliesTo: ['Founder Ramp', 'AS-022', 'Q-011', 'Referral strategy'],
+    interpretation:
+      'Ellen\'s 25 patients are her employer\'s patients, and the new protection for clinicians who leave does not obviously reach PTs. Whatever her employment agreement says about soliciting patients, moonlighting and notice may well be enforceable. Blue Star\'s first patients should be planned as coming from new referral sources, not from her current caseload.',
+    confidence: 'Unverified',
+    retrieval: 'search-summary',
+    requiresProfessionalVerification: true,
+    recheckDate: '2026-12-15',
+    notes:
+      'General Colorado non-compete law (C.R.S. 8-2-113) still limits what an employer can enforce against any worker, with compensation thresholds. The only reliable answer comes from an attorney reading Ellen\'s actual agreement.',
+  },
 ];
 
 export const evidenceById = new Map(evidence.map((e) => [e.id, e]));

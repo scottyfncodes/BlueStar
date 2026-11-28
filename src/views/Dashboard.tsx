@@ -45,7 +45,7 @@ export function Dashboard({ go }: { go: (v: string) => void }) {
       <Card title="WHERE WE ARE">
         <div className="grid">
           <Stat label="Current phase" value={`${phase.number} — ${phase.name}`} note={phase.objective} />
-          <Stat label="Open decisions" value={String(openDecisions.length)} note="None decided yet" />
+          <Stat label="Open decisions" value={String(openDecisions.length)} note="None decided yet — D-005 and D-001 first" />
           <Stat
             label="Critical assumptions unknown"
             value={`${unknownCritical.length} of ${criticalAssumptions.length}`}
@@ -60,15 +60,13 @@ export function Dashboard({ go }: { go: (v: string) => void }) {
         </div>
       </Card>
 
-      <Callout tone="bad" title="The single most important thing to resolve">
-        <strong style={{ display: 'inline', fontWeight: 600 }}>D-001 — which regulatory lane?</strong>{' '}
-        Research surfaced what looks like two legally distinct ways to deliver pediatric therapy in a
-        child's home in Colorado: as a licensed home care agency billing a flat per-visit rate, or as
-        an outpatient PT/OT provider billing timed CPT codes with the home as place of service. These
-        have different licences, timelines, capital needs and revenue mechanics. Almost every number in
-        this system depends on which one applies — and the question has not been answered by a lawyer.
-        <div style={{ marginTop: 8 }}>
-          <button className="btn" onClick={() => go('decisions')}>Open decision D-001</button>
+      <Callout tone="bad" title="Read this first: the numbers below assume a lane that is closed">
+        Every revenue figure on this page prices a visit at the home health agency rate. A new
+        company cannot bill that rate until at least May 12, 2027, and the lane that is open pays
+        about half. Ownership (D-005) and lane (D-001) are the two decisions to settle first.
+        <div className="btn-row" style={{ marginTop: 8, marginBottom: 0 }}>
+          <button className="btn" onClick={() => go('start')}>Start here — the plan on one page</button>
+          <button className="btn" onClick={() => go('decisions')}>Open the decisions</button>
         </div>
       </Callout>
 
